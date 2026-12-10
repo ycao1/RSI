@@ -1,0 +1,5 @@
+\beamer@sectionintoc {1}{Intro}{1}{0}{1}
+\beamer@sectionintoc {2}{Foundations}{2}{0}{2}
+\beamer@sectionintoc {3}{Lab Time!}{30}{0}{3}
+\beamer@sectionintoc {4}{Orbital Splitting Patterns}{34}{0}{4}
+\beamer@sectionintoc {5}{Exercises}{44}{0}{5}

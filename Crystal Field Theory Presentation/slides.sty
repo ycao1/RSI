@@ -1,0 +1,217 @@
+\usepackage[utf8]{inputenc}
+\usepackage{CJKutf8}
+\usepackage{comment}
+\usepackage{asymptote}
+\usepackage{tikz,tikz-cd}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[centertableaux,nobaseline,boxsize=1.3em]{ytableau}
+\usepackage{mathtools}
+
+\usetheme{Madrid}
+\usecolortheme{default}
+% no "n / N" slide numbers in the footer; \showslidenumbers in a talk's preamble brings them back
+\setbeamertemplate{page number in head/foot}{}
+\newcommand{\showslidenumbers}{\setbeamertemplate{page number in head/foot}[totalframenumber]}
+\definecolor{links}{HTML}{0000EE}
+\hypersetup{colorlinks,linkcolor=,urlcolor=links}
+
+% Minnesota: Madrid in the two blues of the state flag, a faded flag behind
+% the title slide, and itemize bullets shaped like the state.
+\definecolor{mnnavy}{HTML}{002D5D}
+\definecolor{mnsky}{HTML}{52C9E8}
+\newcommand{\mnnavy}[1]{\textcolor{mnnavy}{#1}}
+\newcommand{\mnsky}[1]{\textcolor{mnsky}{#1}}
+% \navybox{x}: x (as math) in white on a navy box, for navy color-coding that stays
+% readable; works in text and math, and shrinks with the text in sub/superscripts
+\newcommand{\navybox}[1]{\text{\setlength{\fboxsep}{1pt}\colorbox{mnnavy}{\color{white}\ensuremath{#1}}}}
+\setbeamercolor{structure}{fg=mnnavy}
+\setbeamercolor{palette primary}{fg=white,bg=mnnavy}
+\setbeamercolor{palette secondary}{fg=mnnavy,bg=mnsky}
+\setbeamercolor{palette tertiary}{fg=white,bg=mnnavy}
+\setbeamercolor{block title}{fg=white,bg=mnnavy}
+\setbeamercolor{block body}{parent=normal text,bg=mnsky!15!bg}
+
+\newcommand\mnflagopacity{0.15}
+
+% Outline of the state with height 1 (width 0.894), simplified from Census boundaries.
+\def\mn@outline{(0.612,0.545) -- (0.603,0.552) -- (0.580,0.538) -- (0.580,0.438)
+  -- (0.539,0.413) -- (0.512,0.377) -- (0.510,0.353) -- (0.524,0.351) -- (0.538,0.330)
+  -- (0.525,0.304) -- (0.519,0.212) -- (0.550,0.182) -- (0.574,0.179) -- (0.587,0.160)
+  -- (0.623,0.142) -- (0.628,0.119) -- (0.681,0.084) -- (0.703,0.047) -- (0.706,0.000)
+  -- (0.091,0.000) -- (0.091,0.305) -- (0.044,0.358) -- (0.076,0.394) -- (0.074,0.481)
+  -- (0.050,0.536) -- (0.044,0.698) -- (0.012,0.789) -- (0.015,0.881) -- (0.000,0.935)
+  -- (0.244,0.935) -- (0.244,1.000) -- (0.267,0.998) -- (0.282,0.985) -- (0.298,0.897)
+  -- (0.310,0.886) -- (0.398,0.872) -- (0.403,0.853) -- (0.442,0.858) -- (0.472,0.874)
+  -- (0.499,0.871) -- (0.529,0.857) -- (0.537,0.839) -- (0.555,0.841) -- (0.571,0.803)
+  -- (0.578,0.818) -- (0.608,0.826) -- (0.613,0.810) -- (0.648,0.799) -- (0.648,0.784)
+  -- (0.665,0.772) -- (0.701,0.778) -- (0.751,0.805) -- (0.761,0.780) -- (0.832,0.784)
+  -- (0.864,0.763) -- (0.894,0.766) -- (0.852,0.736) -- (0.762,0.701) -- (0.603,0.559)
+  -- cycle}
+
+% \mnstate[<path options>]{<height>}: the state as an inline glyph, sitting on the baseline.
+\newcommand\mnstate[2][fill]{\tikz[baseline=0pt,x=#2,y=#2]\path[#1]\mn@outline;}
+
+\setbeamertemplate{itemize item}{\mnstate{1.6ex}}
+\setbeamertemplate{itemize subitem}{\mnstate[draw,line width=.4pt,line join=round]{1.5ex}}
+\setbeamertemplate{itemize subsubitem}{\mnstate{1.3ex}}
+% Used by biblatex's authoryear/authortitle styles (numeric/alphabetic print labels instead).
+\setbeamertemplate{bibliography item}{\mnstate{1.6ex}}
+% Beamer's spacing for those styles only suits its own icon and pushes narrower
+% bullets into the margin, so lay the bibliography out like a level-1 itemize.
+\def\mn@bibsetup{\apptocmd{\bibsetup}{%
+  \setlength\bibhang{\leftmargini}%
+  \settowidth\labelwidth{\bibfont\usebeamertemplate*{bibliography item}}%
+  \addtolength\labelwidth{-\leftmargini}}{}{}}
+\csappto{blx@filehook@postload@authoryear.bbx}{\mn@bibsetup}
+\csappto{blx@filehook@postload@authortitle.bbx}{\mn@bibsetup}
+% Small bibliography; beamer's sans font has no real small caps, so print
+% biblatex's acronyms (e.g. URL) plainly.
+\AddToHook{package/biblatex/after}{%
+  \renewcommand*\bibfont{\small}%
+  \renewcommand*\mkbibacro[1]{#1}}
+% allowframebreaks: "References", then "References (cont.)" instead of "References I, II".
+\setbeamertemplate{frametitle continuation}[from second][(cont.)]
+
+% The 2024 state flag (3:5), scaled to cover the slide with the hoist side flush left.
+\newcommand\mn@flag[1]{%
+  \begin{tikzpicture}
+    \useasboundingbox (0,0) rectangle (\paperwidth,\paperheight);
+    \clip (0,0) rectangle (\paperwidth,\paperheight);
+    \pgfmathsetlengthmacro\mn@u{max(\paperwidth/10,\paperheight/6)}%
+    \begin{scope}[x=\mn@u,y=\mn@u,yshift=.5\paperheight-3*\mn@u,
+                  transparency group,opacity=#1]
+      \fill[mnsky] (0,0) rectangle (10,6);
+      \fill[mnnavy] (0,0) -- (5.6,0) -- (3.9,3) -- (5.6,6) -- (0,6) -- cycle;
+      \foreach \a in {0,45,...,315}
+        \fill[white,rotate around={\a:(2.1,3)}]
+          (2.1,4.1) -- (1.7556,3.2685) -- (2.0948,2.9115) -- (2.5871,2.9241) -- cycle;
+    \end{scope}
+  \end{tikzpicture}}
+
+% The flag goes behind the title slide and behind any \begin{frame}[minnesota]
+% (or [minnesota=<opacity>]). \titlepage sets a one-shot global switch that the
+% background of the page being shipped out clears. Beamer processes frame options
+% outside the frame's group, so the frame switch is reset before every frame.
+\newif\ifmn@title
+\newif\ifmn@frame
+\AddToHook{cmd/titlepage/before}{\global\mn@titletrue}
+\define@key{beamerframe}{minnesota}[\mnflagopacity]{\mn@frametrue\def\mn@opacity{#1}}
+\AddToHook{env/frame/before}{\mn@framefalse}
+\AddToHook{cmd/frame/before}{\mn@framefalse}
+\setbeamertemplate{background}{%
+  \ifmn@title\global\mn@titlefalse\mn@flag\mnflagopacity
+  \else\ifmn@frame\mn@flag\mn@opacity\fi\fi}
+\newcommand{\pit}{\pause\item}
+
+% Beamer predefines theorem, lemma, corollary, definition, example, ... but not these.
+% (evan.sty defines conjecture unless loaded with [nosetup], hence the check.)
+\@ifundefined{conjecture}{\newtheorem{conjecture}[theorem]{Conjecture}}{}
+\@ifundefined{question}{\newtheorem{question}[theorem]{Question}}{}
+
+% \begin{faded} ... \end{faded}: draw everything inside at 50% opacity, e.g. to mark
+% content repeated from an earlier slide.  (Beamer's colormixin washes white block
+% titles out and leaks into later blocks.)  The content is boxed and faded as one
+% transparency group, so the overlapping pieces of a block (title, body, shadow)
+% don't double up into darker bars.
+\newsavebox\mn@fadebox
+\newenvironment{faded}{\par\begin{lrbox}{\mn@fadebox}\begin{minipage}{\linewidth}}%
+  {\end{minipage}\end{lrbox}\noindent\begin{tikzpicture}\begin{scope}[transparency group, opacity=.5]
+     \node[inner sep=0] {\usebox\mn@fadebox};\end{scope}\end{tikzpicture}\par}
+\newcommand{\fig}[4][0.8]{
+	\begin{frame}
+		\frametitle{#2}
+		\begin{figure}
+			\centering
+			\includegraphics[width=#1\linewidth]{#3}
+			\caption{#4}
+		\end{figure}
+	\end{frame}
+}
+
+\newcommand{\floor}[1]{\lfloor #1 \rfloor}
+\newcommand{\ceil}[1]{\lceil #1 \rfloor}
+\renewcommand{\AA}{\mathbb A}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\pdiff}[2]{\frac{\partial #1}{\partial #2}}
+\newcommand{\mat}[1]{\begin{pmatrix} #1 \end{pmatrix}}
+\newcommand{\deter}[1]{\begin{vmatrix} #1 \end{vmatrix}}
+\newcommand{\til}[1]{\widetilde{#1}}
+\newcommand{\tab}[1]{\vcenter{\hbox{\begin{ytableau}
+    #1
+\end{ytableau}}}}
+\newcommand{\idof}{\trianglelefteq}
+\newcommand{\cn}[1]{\begin{CJK*}{UTF8}{gbsn}
+	#1
+\end{CJK*}}
+\newcommand{\cvdots}{\vcenter{\baselineskip4pt\lineskiplimit0pt\hbox{.}\hbox{.}\hbox{.}}}
+
+\newcommand\blfootnote[1]{%
+  \begingroup
+  \renewcommand\thefootnote{}\footnote{#1}%
+  \addtocounter{footnote}{-1}%
+  \endgroup
+}
+
+% below included in evan.sty
+
+% \newcommand{\ZZ}{\mathbb Z}
+% \newcommand{\QQ}{\mathbb Q}
+% \newcommand{\RR}{\mathbb R}
+% \newcommand{\CC}{\mathbb C}
+% \newcommand{\HH}{\mathbb H}
+% \newcommand{\abs}[1]{\lvert #1 \rvert}
+
+\author{Michael Luo}
+\date{\today}
+
+%\AtBeginSection[]
+%{\begin{frame}
+	%\frametitle{Table of Contents}
+	%\tableofcontents[currentsection]
+%\end{frame}}
+
+\begin{asydef}
+defaultpen(fontsize(10pt));
+size(8cm); // set a reasonable default
+usepackage("amsmath");
+usepackage("amssymb");
+settings.tex="pdflatex";
+settings.outformat="pdf";
+// Replacement for olympiad+cse5 which is not standard
+import geometry;
+// recalibrate fill and filldraw for conics
+void filldraw(picture pic = currentpicture, conic g, pen fillpen=defaultpen, pen drawpen=defaultpen)
+	{ filldraw(pic, (path) g, fillpen, drawpen); }
+void fill(picture pic = currentpicture, conic g, pen p=defaultpen)
+	{ filldraw(pic, (path) g, p); }
+// some geometry
+pair foot(pair P, pair A, pair B) { return foot(triangle(A,B,P).VC); }
+pair centroid(pair A, pair B, pair C) { return (A+B+C)/3; }
+// cse5 abbreviations
+path CP(pair P, pair A) { return circle(P, abs(A-P)); }
+path CR(pair P, real r) { return circle(P, r); }
+pair IP(path p, path q) { return intersectionpoints(p,q)[0]; }
+pair OP(path p, path q) { return intersectionpoints(p,q)[1]; }
+path Line(pair A, pair B, real a=0.6, real b=a) { return (a*(A-B)+A)--(b*(B-A)+B); }
+// cse5 more useful functions
+picture CC() {
+	picture p=rotate(0)*currentpicture;
+	currentpicture.erase();
+	return p;
+}
+pair MP(Label s, pair A, pair B = plain.S, pen p = defaultpen) {
+	Label L = s;
+	L.s = "$"+s.s+"$";
+	label(L, A, B, p);
+	return A;
+}
+pair Drawing(Label s = "", pair A, pair B = plain.S, pen p = defaultpen) {
+	dot(MP(s, A, B, p), p);
+	return A;
+}
+path Drawing(path g, pen p = defaultpen, arrowbar ar = None) {
+	draw(g, p, ar);
+	return g;
+}
+\end{asydef}

@@ -1,0 +1,219 @@
+\documentclass{beamer}
+\usepackage[version=4]{mhchem}
+\usepackage{xcolor}
+\usepackage{slides}
+
+
+% Theme
+% \usetheme{Madrid}
+% \usecolortheme{default}
+\useoutertheme{miniframes} % Adds the navigation dots to the header
+\showslidenumbers
+
+\newcommand{\dd}{\textit{d }}
+\renewcommand{\ss}{\text{\textit{s }}}
+
+% Information to be included in the title page:
+\title{Basic Crystal Field Theory}
+\author{Yan-Ru Cao}
+\institute{Math \& Science Club}
+\date{\today}
+
+\begin{document}
+
+
+% Create title page
+\section{Intro}
+\frame{\titlepage}
+
+% Foundations
+\section{Foundations}
+
+
+\begin{frame}{Lewis Acids and Bases}
+    Review on Lewis Acids and Bases:\pause\\
+    \begin{itemize}
+        \item Lewis acids are \textbf{electron pair acceptors}\\
+        \item Lewis bases are \textbf{electron pair donors}\\
+    \end{itemize}\pause
+    Classify the following as Lewis acids or bases:
+    \begin{figure}
+        \centering
+        \includegraphics[width=0.5\linewidth]{images/acid_Base.png}
+        \label{fig:acids_bases}
+    \end{figure}
+\end{frame}
+
+\begin{frame}{\dd orbitals}
+    \begin{figure}
+        \centering
+        \includegraphics<1>[width=0.8\linewidth]{images/d_block_metals.png}
+
+        \includegraphics<2>[width=0.5\linewidth]{images/d_orbitals_1.png}
+
+        \includegraphics<3>[width=0.75\linewidth]{images/d_orbitals_2.png}
+        \label{fig:orbitals}
+    \end{figure} \pause
+\end{frame}
+
+\begin{frame}{Electron Configuration}
+    Electrons occupy subshells! We use Nobel Gas configuration because we are lazy...\\
+    To find the electron configuration of \dd-block metals:
+    \begin{enumerate}
+        \item Find the most previous Nobel Gas\\ \pause
+        \item Count how many \ss and \dd electrons are needed to reach the element\\ \pause
+        \item If the atom is ionized, take electrons \textbf{first} from the \ss subshells, \textbf{then} \dd subshells
+    \end{enumerate}
+\end{frame}
+\begin{frame}{Electron Configuration Examples}
+\begin{figure}
+    \centering
+    \includegraphics[width=0.7\linewidth]{images/d_block_metals.png}
+    \label{fig:metals_for_analysis}
+\end{figure} \pause
+\textbf{Fe}: \pause \(\ce{[Ar] 4s^2 3d^6}\)\\
+\textbf{Fe\(^{3+}\)}: \(\pause \ce{[Ar]  3d^6}\) \pause \textcolor{blue}{*we will abbreviate this to d\(^6\) (it is a ``d\(^6\)" ion)}
+\textcolor{red}{\textbf{EXCEPTIONS}: \(\ce{{Cr} = [Ar] 4s^1 3d^5}\) and \(\ce{Cu = [Ar] 4s^1 3d^10}\)}
+\end{frame}
+
+\begin{frame}{Let's Practice!}
+    Write the electron configurations for: 
+    \begin{itemize}
+        \item Cu\(^{2+}\) \uncover<2->{\alert{\ce{[Ar] 3d^9}}} \\
+        \item Co\(^{3+}\) \uncover<2->{\alert{\ce{[Ar] 3d^6}}} \\
+        \item Cr\(^{+}\) \uncover<2->{\alert{\ce{[Ar] 3d^5}}} \\
+        \item Zn\(^{2+}\) \uncover<2->{\alert{\ce{[Ar] 3d^10}}} \\
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Complexes}
+    Hmm... ammonia is a Lewis base, copper(II) is a Lewis acid.... interaction much? \pause
+    \begin{block}{Definition (Britannica)}
+        Coordination compound are any of a class of substances with chemical structures in which a central metal atom is surrounded by nonmetal atoms or groups of atoms, called ligands, joined to it by chemical bonds. 
+    \end{block}
+\end{frame}
+
+\begin{frame}{Examples (colors!)}
+    \begin{figure}
+        \centering
+        \includegraphics<1>[width=0.65\linewidth]{images/complex_ex_1.png}
+        \includegraphics<2>[width=0.5\linewidth]{images/complex_ex_2.png}
+        \includegraphics<3>[width=0.75\linewidth]{images/complex_ex_3.png}
+        \includegraphics<4>[width=0.65\linewidth]{images/complex_colors.png}
+    \end{figure}
+\end{frame}
+
+\begin{frame}{Naming Complexes: What is \(\ce{[CuCl_4]^{2-}}\)?}
+    \begin{figure}
+        \centering
+        \includegraphics<1>[width=0.95\linewidth]{images/naming_1_1.png}
+        \includegraphics<2>[width=0.95\linewidth]{images/naming_1_2.png}
+        \includegraphics<3>[width=0.95\linewidth]{images/naming_2.png}
+        \includegraphics<4>[width=0.95\linewidth]{images/naming_3.png}
+    \end{figure}
+\end{frame}
+
+\begin{frame}{Let's name some things!!}
+    \begin{enumerate}
+        \item \(\ce{[Cu(NH3)_5Cl]Cl_2}\) \uncover<2->{\textcolor{red}{pentaamminechlorocopper(II) chloride}}
+        \item \(\ce{Fe_4[Fe(CN)_6]3}\) (Prussian blue, hint: the first iron is in the +3 oxidation state) \uncover<2->{\textcolor{red}{iron(III) hexacyanoferrate(II)}} \\
+        \item \(\ce{[Fe(en)_3]SO_4}\) \uncover<2->{\textcolor{red}{pentaamminechlorocopper(II) chloride}} \\
+        \item \(\ce{[Co(H_2 O)_6][CuBr_4]}\) \uncover<2->{\textcolor{red}{hexaaquacobalt(II) tetrabromocuprate(II)}} \\
+    \end{enumerate}
+\end{frame}
+
+% 3 Demonstrations
+\section{Lab Time!}
+
+\begin{frame}{The four demonstrations}
+    Remember their colors! (Note to self: draw out the equations on the board before doing this)
+    \begin{enumerate}
+        \item Copper-chloride complex \pause
+        \item Copper-water complex (this is more demonstration of Le Châtelier's Principle)\pause
+        \item Copper-ammonia complex \pause
+        \item Copper-peptide complex (lol if it works--Biuret Test)
+    \end{enumerate}   
+\end{frame}
+
+% Time to Talk about the Orbital Splitting Patterns
+\section{Orbital Splitting Patterns}
+\begin{frame}{What is Crystal Field Theory?}
+    We try to rationalize the \textbf{color} and \text{magnetic properties} of such complexes:
+    \begin{itemize}
+        \item Recall: opposite charges attract, like charges repel \pause
+        \item Also, we notice that quite a few coordination compounds appear in octahedral environments \pause
+        \item Lets thing about energies! \pause
+    \end{itemize}
+    \begin{alertblock}{Important assumptions}
+        Crystal Field Theory assumes that all ligands are \textbf{negative point charges} (another similar Ligand Field Theory assumes not)
+    \end{alertblock}
+\end{frame}
+
+\begin{frame}{The Octahedral Complex: Think about thy repulsions}
+    Electrons and orbitals are both negative \(\rightarrow\) repel!
+    \begin{figure}
+        \centering
+        \includegraphics<1>[width=0.7\linewidth]{images/octahedral_orbitals.png}
+        \includegraphics<2>[width=0.75\linewidth]{images/octahedral_diagram.png}
+    \end{figure}
+\end{frame}
+
+\begin{frame}{How to draw the splitting diagram}
+    Remember Hund's rule and the Aufbau principle!
+    \begin{enumerate}
+        \item Draw the diagram without the electrons
+        \item Figure out how many \(d\)-electrons are on the metal center
+        \item Populate the diagram*
+    \end{enumerate}\pause
+    *There is a bit of nuance in some cases which I will hopefully explain later \pause
+    Let's practice drawing splitting diagrams (name these complexes first)! \pause
+    \begin{itemize}
+        \item Example: \(\ce{[Co(H_2O)_6]^{6+}}\)
+        \item \(\ce{[Ti(H_2O)_6]^{3+}}\)
+        \item \(\ce{[V(NH_3)_6]^{2+}}\)
+        \item \(\ce{[Cr(C_2O_4)_3]^{3-}}\) (it's bidentate oxalate)
+    \end{itemize}
+\end{frame}
+
+%\begin{frame}{The Tetrahedral Complex}
+    %I will uhh hopefully talk about this quickly
+%\end{frame}
+
+%\begin{frame}{Other Geometries}
+    
+%\end{frame}
+
+%\begin{frame}{Jahn-Teller Effect}
+    
+%\end{frame}
+
+
+
+% High and Low Spin! 
+%\section{High-and-Low Spin Complexes}
+
+%\begin{frame}{Magnetic Properties}
+    
+%\end{frame}
+
+%\begin{frame}{The Spectrochemical Series}
+    
+%\end{frame}
+
+%\begin{frame}{Color Theory}
+    
+%\end{frame}
+
+% How to calculate CFSE
+%\section{CFSE}
+
+% Exercises!
+\section{Exercises}
+\begin{frame}{A potpourri of things to consider!}
+    \begin{itemize}
+        \item Consider the \ce{Co^2+} and \ce {Co^3+} metal ions. \textbf{Calculate} the CFSE for each ion in a tetrahedral or octahedral environment. With what type of ligands does \ce{Co^2+} prefer a tetrahedral environment? How about \ce{Co^3+}? \\
+        \item For our experiment on the Biuret Test, \textbf{what} can we conclude about the strength of peptide bonds as ligands? \\
+        \item It is known that a certain \ce{Fe^3+} complex has a magnetic moment of 1.7 B.M. \textbf{Propose} an \ce{Fe^3+} that would have such a magnetic moment, and \textbf{comment} on its stability based on its CFSE. 
+    \end{itemize}
+\end{frame}
+\end{document}

@@ -1,0 +1,80 @@
+\renewcommand{\pmod}[1]{\text{  (mod  #1)}}
+\newcommand{\legendre}[2]{\left( \frac{#1}{#2} \right)}
+
+\begin{problem}{6.1}
+    Without explicitly squaring any integers modulo \(m\) for any integer \(m\), determine if 6 is a square modulo 77.
+\end{problem}
+Noting that 77 is NOT prime, so we consider modulo 11 and 7 (the factors of 77). Using Euler's Criterion, we compute that: \[6^{\left(\frac{7-1}{2}\right)}\%7=6^{3}\%7=6\]
+and \[6^{\left(\frac{11-1}{2}\right)}\%11=6^{5}\%11=-1.\]
+Thus, by Euler's Criterion  is NOT a square modulo 7 or 11. We know that if \(m\) were a square modulo 77, then it must also be a square modulo 7 and 11. Contrapositively, if \(m\) is NOT a square modulo 7 NOR 11, then it must not be a square modulo 77. Therefore, as we know that 6 is not a square modulo 7 nor 11, it must not be a square modulo 77.
+
+\begin{problem}{6.2}
+    Use quadratic reciprocity to determine whether or not 433 is a square modulo 571.
+\end{problem}
+Using quadratic reciprocity with Legendre Symbols:
+\begin{align*}
+    \legendre{433}{571} &=\legendre{571}{433} \text{as 433 is congruent to 1 modulo 4}\\
+    &= \legendre{138}{433}\\
+    &= \legendre{2 }{433}\cdot\legendre{3}{433}\cdot \legendre{23}{433}\\
+    &= \legendre{2}{433}\cdot \legendre{433}{3}\cdot \legendre{433}{23} \text{as 433 is congruent to 1 modulo 4} \\
+    &= \legendre{2}{433}\cdot \legendre{1}{3}\cdot \legendre{19}{23} \\
+\end{align*}
+Because 1 is a trivial square modulo 3, and the Legendre Symbol \(\legendre{2}{433}\) evaluates to:
+    \[\legendre{2}{433} = 2^{\left(\frac{433-1}{2}\right)}\%433 = 2^{216}\%433 = 1,\]
+the expression simplifies to:
+\begin{align*}
+    \legendre{433}{571}&= \legendre{19}{23}\\
+    &= -\legendre{23}{19} \text{as both 19 and 23 are congruent to 3 modulo 4}\\
+    &= -\legendre{4}{19}\\
+    &= -1 \text{ as 4 is a trivial square modulo 19.}
+\end{align*}
+Therefore, we have overall that: \[\legendre{433}{571}=-1,\]
+and 433 is not a square modulo 571.
+\begin{problem}{6.3}
+    You are acting as the prover in the Feige-Fiat-Shamir zero knowledge proof protocol. You want to prove that you know that \(114^2\equiv 6439 \pmod{6557}\). The verifier tells you to send a list of 6 integers and you choose \(\vec{r}=(5318,3,732,516,152,1003)\). \\
+    \textbf{a)} What information is public? What information should remain private? \\
+    \textbf{b)} The verifier sends you the set \(S=(2,3,6)\). What is the 6-tuple \(\vec{t}\) that you send to prove that you know the square root of 6439 modulo 6557.
+\end{problem}
+\textbf{a)} The information that is public is the modulus 6557, the square 6439 (the square root 114 of 6439 modulo 6557 is still private), as well as the vector \(\vec{w}=(763,9,4707,3976,3433,2788)\) (that will be shortly sent by the prover) with the public length of 6 (the vector \(\vec{r}=(5318,3,732,516,152,1003)\) is still private).
+\\ \\
+\textbf{b)} You should sent the tuple:
+\[\vec{t}=(5318,342,4764,516,152,2873).\]
+
+\begin{problem}{6.4}
+    You are acting as the verifier in the Feige-Fiat-Shamir zero knowledge proof protocol. Here is the information you have:
+    \begin{itemize}
+        \item The prover wants to prove that he knows a square root of 51 modulo 91.
+        \item You sent the prover \(k=4.\)
+        \item The prover sent you the list \(\vec{w}=(53,29,79,74).\)
+        \item You sent the list \(S=\{3\}\).
+        \item The prover sent you the list \(\vec{t}=(12,45,44,68).\)
+    \end{itemize}
+    Has the prover successfully verified that he knows a square root of 51 modulo 91? Explain why or why not.
+\end{problem}
+First, we verify that the list they sent is correct:
+\begin{align*}
+    12^2\equiv53\checkmark &\pmod{91}\\
+    45^2\equiv23X &\pmod{91}\\
+    44^2\cdot51\equiv1X &\pmod{91}\\
+    68^2\equiv74\checkmark &\pmod{91}\\
+\end{align*}
+We already see that they failed twice; most crucially, they failed the third position which is crucial to determining whether they know the square root of 51. If they didn't know, then there would be relatively low chance of guessing the correct square root, so they likely do NOT know that the square root of 51 modulo 91. Therefore, they have NOT successfully verified that they know the square root of 51 or 91.
+\newpage
+\begin{problem}{6.5}
+    For an odd prime \(p\), prove that \(-1\) is a square modulo \(p\) if and only if \(p\equiv 1 \pmod{4}\).
+\end{problem}
+\begin{proof}
+    Assume that \(p\) is an odd prime. We will prove the forward case then the backward case. \\ \\
+    \textbf{\([\Rightarrow\)} If \(p\equiv 1\pmod {4}\), then \(-1\) is a square root modulo \(p\).\\
+    Assume that \(p\) is equivalent to 1 modulo 4. Notice that we can write \(p\) as \(p=4k+1\) for some integer \(k\). According to Euler's Criterion, we have: 
+    \begin{align*}
+        (-1)^{\frac{p-1}{2}}&\equiv (-1)^{\frac{4k+1-1}{2}} \pmod{p}\\
+        &\equiv(-1)^{2k} \pmod{p}\\
+        &\equiv 1 \pmod{p} \text{ as \(2k\) is always even.}
+    \end{align*}
+    Therefore, according to Euler's Criterion, \(-1\) is indeed a square modulo \(p\). \\ \\ \\
+    \textbf{\(\Leftarrow]\)} If \(-1\) is a square root modulo \(p\), then \(p\equiv 1 \pmod{4}\).\\
+    Notice that the contrapositive of this statement is: if \(p\equiv 3\pmod{4}\) (as we have assumed that \(p\) is an odd prime), then \(-1\) is NOT a square root modulo \(p\). We will prove the contrapositive of this statement. \\ \\
+    Assume that \(p\) is equivalent to 3 modulo 4. By observation, we note that \(1\) is a square modulo \(p\), with one of its roots being \(1\) among other possible roots. From a theorem in class, we know that for a prime \(q\) equivalent, either \(X\) or \(-X\) is a square modulo \(q\) BUT NOT BOTH. Applying this theorem to our proof, we note that since \(1\) is a square modulo \(p\), then \(-1\) can NOT be a square modulo \(p\). Therefore, \(-1\) is not a square modulo \(p\), and as contrapositive of the original statement is true, we know that the original statement is true as well. \\ \\ \\ \\
+    Therefore, we have that \(-1\) is a square modulo \(p\) if and only if \(p\equiv 1 \pmod{4}\).
+\end{proof}

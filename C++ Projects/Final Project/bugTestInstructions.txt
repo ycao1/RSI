@@ -1,0 +1,26 @@
+Bug test instructions:
+Make note of any bugs/comments/notes here. Just put a "* in 
+front of it to show that it is a new bug/comment/note.
+Example:
+* Great game
+* Loved it!
+
+INSTRUCTIONS TO RUN:
+Just type in "./bugs" EXACTLY and the program will run! 
+Don't press anything else unless
+the program asks you to!!!
+
+REMEMBER:
+Try everything!
+
+BUGS, COMMENTS, AND NOTES:
+*Better if you label x and y axises
+*If you do:
+Please enter card you want to select in the form X_VALUE SPACE Y_VALUE (x's and y's are from 1 - 4): 
+ 3 3 it outputs 1 3
+*plz explain: Please enter card you want to select in the form X_VALUE SPACE Y_VALUE (x's and y's are from 1 - 4): 
+2 1
+You entered the card (3, 2)
+Please enter card you want to select in the form X_VALUE SPACE Y_VALUE (x's and y's are from 1 - 4): 1 2
+You entered the card (1, 1)
+*read the screen

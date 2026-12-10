@@ -1,0 +1,98 @@
+\begin{problem}{Problem 4.1}
+    Use the fact that \(2^{4936}\equiv 16 \mod9873\) to prove that  9873 is not a prime number.
+\end{problem}
+\begin{proof}
+For the sake of contradiction, assume that 9873 is a prime number. Then, by Fermat's Little Theorem, since \(9873\) does not divide 2, we have that: \[2^{9872}\equiv1\mod9873.\]
+Then, we have that \[({2^{4936}})^2\equiv1\mod9873.\]
+Consider the solutions to the congruence \[x^2\equiv1\mod9873.\]
+By inspection, one solution is when \(x\equiv1\mod 9873.\) From a previous homework problem, we know that all other solutions must be equivalent \(x\equiv\pm 1 \mod9873.\) Thus, we have that since \(2^{4936}\) is a solution to the congruence \(x^2\equiv1\mod9873\) by Fermat's Little Theorem, then \[2^{4936}\equiv\pm1 \mod 9873.\] However, this contradicts the fact that \[2^{4936}\equiv 16 \mod9873.\] Therefore, we must have that 9873 is not a prime number.
+\end{proof}
+\begin{problem}{Problem 4.2}
+    Prove that the equation \(r^{54}+19t=5\) has no solutions for integers \(r\) and \(t\).
+\end{problem}
+\begin{proof}
+    We are given the equation \(r^{54}+19t=5\) solved over the integers. Notice that if we take the equation over the ring of integers modulo 19, it becomes:
+    \[r^{54}\equiv5 \mod19.\]
+    Notice that if 19 divides \(r\), then this equation has no solutions as \(0\not\equiv 5 \mod 19\). By Fermat's Little Theorem, we know that since 19 is prime, \[r^{18}\equiv1\mod 19.\] As such, this left side of the congruence simplifies to simplifies to \[r^{54}\equiv r^{18\cdot3}\equiv\left(r^{18}\right)^3 \mod19,\] or in other words, \[r^{54}\equiv 1\mod 19.\]
+    However, this is not congruent to 5 modulo 19, so we also now know that there are no solutions as well if 19 does not divide \(r\). Therefore, there are no integers solution to the equation \(r^{54}+19t=5.\)
+\end{proof}
+\begin{problem}{Problem 4.3}
+Determine whether or not 3 is a primitive root modulo 34 without computing all of the powers of 3 modulo 34.
+\end{problem}
+According to Euler's Theorem and from class, we know that 3 is a primitive root modulo 34 if and only if the order of 3 modulo 34 is equal to \(\varphi(34)\), which is equal to: \[\varphi(34)=\varphi(2\cdot17)=\varphi(2)\cdot\varphi(17) = 1\cdot16=16.\]
+Thus, we check all divisors of 16 (as the order must be a divisor of \(\varphi(34)\) per a theorem in class) to verify that 16 is indeed the order:
+\begin{align*}
+    3^1 &\equiv 3&&\mod(34)\\
+    3^2 &\equiv9&&\mod(34)\\
+    3^4&\equiv 13 &&\mod(34)\\
+    3^8&\equiv 33 &&\mod(34)\\
+    3^{16}&\equiv 1 && \mod(34).
+\end{align*}
+Therefore, since the order of 3 modulo 34 is 16, we can conclude that 3 is a primitive root modulo 34.
+\begin{problem}{Problem 4.4}
+Prove that, if \(a\) is a primitive root modulo \(m\), then \(a^{-1}\) (the multiplicative inverse of \(a\) modulo \(m\)) is also a primitive root modulo \(m\).
+\end{problem}
+\begin{proof}
+    We will prove that this statement is true by proving that its contrapositive is true.\\
+    Assume that \(a^{-1}\) is NOT a primitive root modulo \(m\). We will prove that \(a\) is also not a primitive root modulo \(m\).\\
+    Since \(a^{-1}\) is not a primitive root modulo \(m\), we know that its order modulo \(m\) must not equal \(\varphi(m)\), that is, there exists some integer \(0 < k < \varphi(m)\) such that \[(a^{-1})^{k}\equiv1 \mod m.\]
+    As such, multiplying each side by \(a^k\):
+    \begin{align*}
+        (a^{-1})^{k}&\equiv1 &\mod m\\
+        \implies  a^k \cdot (a^{-1})^{k} &\equiv a^k&\mod m\\
+        \implies (a\cdot a^{-1})^k&\equiv a^k &\mod m\\
+        \implies 1&\equiv a^k\ &\mod m.
+    \end{align*}
+    Thus, we know that \(a\) has order modulo \(m\) less than or equal to \(k\), and since \(k\) is less than \(\varphi(m)\), then \(a\) must also not be a primitive root modulo \(m\).\\
+    Therefore, because the contrapositive is true, the original statement is also true.
+\end{proof}\newpage
+\begin{problem}{Problem 4.5}
+Bob and Alice would like to use the Diffie-Hellman Key Exchange to agree on a session key \(k\). Alice and Bob agree on the prime 6829 and that the base 2 modulo 6829. Bob chooses a secret random number \(x\) and tells Alice that \(2^x\%6829\) is 5792. Alice chooses 3 as her secret exponent. Answer the following questions without computing the value of \(x\). \\
+\textbf{a) } What is the shared secret key \(k\) that Alice and Bob will be using? \\
+\textbf{b)} You are able to gain access to the network Alice and Bob are using to communicate, so you decide to implement an interceptor attack with exponent \(c=10\). What key does Bob think he and Alice agree to? What key does Alice think they agreed to?
+\end{problem}
+According to the Diffie-Hellman Key Exchange Algorithm, the secret key \(k\) can be computed as: \[k=5792^3\%6829=4389.\]
+\\ \noindent\rule{\textwidth}{0.4pt} \\ \\
+The interceptor would first compute \(2^{10}\%6829=1024\) and send this to both Bob and Alice. Bob thinks that the key is:
+\begin{align*}
+    k_{Bob} &= (2^c)^x\%6829\\
+    &= (2^x)^c\%6829\\
+    &=5792^{10}\%6829\\
+    &= 3030,
+\end{align*}
+while Alice thinks that the key is:
+\begin{align*}
+    k_{Alice}&=1024^3\% 6829\\
+    &=4496.\\
+\end{align*}\newpage
+\begin{problem}{Problem 4.6}
+Bruce would like to send Ada a message using her ElGamal cipher. The public information that Ada has posted is that her prime modulus is \(p=157\), her primitive root modulo 157 is \(g=5\), and she has computed \(A=91\).\\
+\textbf{a) }Bruce's message for Ada is the plaintext \(m=121\), and his secret exponent is \(k=14\). What information should Bruce send to Ada in order to communicate the message \(121\) through her ElGamal cipher?\\
+\textbf{b) }You are an enemy of Bruce and Ada and you want to be able to intercept their messages. You choose the exponent 15 and gain access to their network and replace Ada's value for \(A\) with the value you compute using your exponent. What number do you replace \(A\) with?\\
+\textbf{c) }Bruce now receives your value for \(A\) instead of Ada's. He chooses a secret exponent (that is different from the one in the previous problem) and encrypts his message as (47,92). What was Bruce's message?\\
+\end{problem}
+According to the ElGamal encryption algorithm, Bruce needs to send an ordered pair \((c_1, c_2)\) such that:
+\begin{align*}
+    c_1&= 5^k\%157\\
+    &= 5^{14}\%157\\
+    &= 110,\\
+    c_2&=mA^k\%157\\
+    &= (121\cdot91^{14})\%157\\
+    &=(121\cdot 3)\%157\\
+    &= 49.
+\end{align*}
+Therefore, Bruce should send Ada the ordered pair \((110, 49)\).
+\\ \noindent\rule{\textwidth}{0.4pt} \\ \\
+Computing the new \(A\)-value: \[A_{new}=5^{15}\%157=79.\]
+\\ \noindent\rule{\textwidth}{0.4pt} \\ \\
+Knowing that the secret exponent \(e\) is 15, we can decrypt Bruce's message:
+\begin{align*}
+    K &= c_1^e\%157\\
+    &= 47^{15}\%157\\
+    &= 14\\
+    \implies K^{-1}&\equiv 101 \mod157\\
+    \implies m'&=(c_2\cdot K^{-1})\%157\\
+    &= (92\cdot101)\%157\\
+    &=29.
+\end{align*}
+Therefore, Bruce's original message was \(m'=29.\)

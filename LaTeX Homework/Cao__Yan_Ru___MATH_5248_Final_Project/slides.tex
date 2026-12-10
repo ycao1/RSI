@@ -1,0 +1,149 @@
+\documentclass{beamer}
+\usepackage[version=4]{mhchem}
+\usepackage{xcolor}
+
+
+% Theme
+\usetheme{Madrid}
+\usecolortheme{default}
+\useoutertheme{miniframes} % Adds the navigation dots to the header
+
+\newcommand{\dd}{\textit{d }}
+\renewcommand{\ss}{\text{\textit{s }}}
+%\renewcommand{\star}{\(\star\)}
+
+% Information to be included in the title page:
+\title{Lagrange's Theorem}
+\author{Yan-Ru Cao}
+\institute{Math 5248 - Cryptology}
+\date{\today}
+
+\begin{document}
+
+
+% Create title page
+\section{Introduction}
+\frame{\titlepage}
+
+% Basics of groups
+\section{Groups}
+
+\begin{frame}{Motivation}
+    Mathematicians love finding patterns and generalizing. \pause
+    If you don't look too close, addition and multiplication are pretty similar: \pause
+    \begin{itemize}
+        \item They both have nice properties: commutativity and associativity, existence of identity element
+    \end{itemize}\pause
+    Similarly, if you don't look too close, rotation is also very similar:
+    \begin{itemize}
+        \item We can invert a rotation (rotate the other way)
+        \item There is an identity element (rotate 0 degrees)
+        \item We can compose different rotations together nicely
+    \end{itemize}\pause
+    Hmm.... \pause Is there some underlying structure? \pause A \textbf{group}!
+\end{frame}
+
+\begin{frame}{Definition (from our textbook)}
+    \begin{block}{Definition of a group}
+        We define a group to consist of a set \(G\) and binary operation \(\star\) closed under \(G\) where:
+        \begin{enumerate}
+            \item<1-> (Identity Law) There is an element \(e\in G\) such that \[e\star a= a\star e = a \text{ for every } a\in G.\]
+            \item<2-> (Inverse Law) For ever \(a\in G\) there is an element \(a^{-1}\in G\) satisfying \[a\star a^{-1} = a^{-1}\star a = e.\]
+            \item<3-> (Associative Law) For all \(a,b,c\in G\),\[a\star(b\star c) = (a\star b)\star c.\] 
+        \end{enumerate}
+    \end{block}
+\end{frame}
+
+\begin{frame}{Notes}
+    \begin{alertblock}{Important note}
+        The operator \(\star\) does \textbf{not} need to be commutative (if it is, then we call the group \textit{abelian} or \textit{commutative}). Not all groups are commutative!
+    \end{alertblock}
+\end{frame}
+
+\begin{frame}{Is it a group?}
+    \begin{enumerate}
+        \item<1-> \(G=\mathbb{R}, \star=\) multiplication. \uncover<2->{\(X\) - the identity element is \(1\), but \(0\in\mathbb{R}\) does not have an inverse}
+        \item<3-> \(G=\mathbb{Z}/p\mathbb{Z}\) for some prime \(p\), \(\star=\) addition modulo \(p\). \uncover<4->{\(\checkmark\)}
+        \item<5-> \(G=\) the set of all invertible \(2\times 2\) matrices, \(\star=\) matrix multiplication. \uncover<6->{\(\checkmark\) - note that this is \textit{NOT} an abelian group as matrix multiplication is definitely not commutative}
+        \item<7-> \(G=\mathbb{Z}/p\mathbb{Z}\) for some prime \(p\), \(\star=\) multiplication modulo \(p\). \uncover<8->{\(X\) - the inverse doesn't exists for all elements in \(G\)}
+        \item<9-> \(G=(\mathbb{Z}/p\mathbb{Z})^*\) for some prime \(p\), \(\star=\) multiplication modulo \(p\). \uncover<10->{\(\checkmark\)}
+    \end{enumerate}
+\end{frame}
+
+\begin{frame}{Interesting properties}
+    \begin{enumerate}
+        \item A group \(must\) be closed under \(\star\). In a group, you can not apply the operator to two elements and result in something not in \(G\).
+        \item The zero element is unique, and the inverse of any element in unique
+    \end{enumerate}\pause
+    \begin{block}{Note}
+        From here on out, we will look at only \textit{finite groups}, where \(G\) has only finitely many elements. 
+    \end{block}
+\end{frame}
+
+
+\begin{frame}{Applications of Group Theory}
+    \begin{itemize}
+        \item Chemistry (point groups)
+        \item Geometry (symmetry and transformations)
+        \item Puzzles (Rubik's cubes)
+        \item \textbf{Number Theory} (properties of order)
+    \end{itemize}
+\end{frame}
+
+% Lagrange's theorem (maybe do a sketch of the proof?)
+\section{Lagrange's Theorem}
+
+\begin{frame}{Order}
+    \begin{itemize}
+        \item  Given a finite group \(G\), we define the \textit{order of G} to be the number of elements of G, or in other words, the order of \(G\) is equal to \(|G|.\) \pause 
+        \item Very confusingly, there is also the order of an element \(a\in G\). \pause Suppose there exists a positive integer \(d\) with the property that \(a^d=e\). The \textit{smallest} such \(d\) is called the \textit{order of a}. \pause
+    \end{itemize}
+     \begin{block}{Notation note}
+        \[a^k=\underbrace{a\star a \star a \star ... \star a}_\text{\(k\) repetitions}\]
+    \end{block} \pause
+    Things we will not prove about order but are true:
+    \begin{enumerate}
+        \item Every element of a finite group \(G\) has finite order
+        \item If \(a\in G\) has order \(d\) and if \(a^k=e\), then \(d\mid k\) (this proof uses the Division Algorithm, akin to a proof we completed in class).
+    \end{enumerate}
+\end{frame}
+
+\begin{frame}{Lagrange's Theorem}
+    \begin{block}{Theorem}
+        Let \(G\) be a finite group and let \(a\in G\). Then the order of \(a\) divides the order of \(G\). \\
+        In other words, let \(d\) be the order of \(a\) and let \(n=|G|\). Then, \[a^n=e \text{ and } d\mid n.\]
+    \end{block}
+    Proof omitted, but a proof for when \(G\) is commutative can be found in our textbook.
+\end{frame}
+
+\begin{frame}{Application of Lagrange's Theorem}
+    Consider a number \(n\) and define the group \(G\) to include the set of units modulo \(n\) and the modular multiplication operation. \pause \(G\) is a group because... \pause
+    \begin{enumerate}
+        \item The identity element exists, notably, 1 (one)
+        \item Since this is the set of units modulo \(n\), the inverse exists for all elements in \(G\)
+        \item Modular multiplication is associative, and the set of units modulo \(p\) is closed under modular multiplication.
+    \end{enumerate}
+\end{frame}
+
+\begin{frame}{Application of Lagrange's Theorem (cont.)}
+    Letting \(a\in G\) and the order of \(a\) be \(d\), three results about \(G\) immediately follow from Lagrange's Theorem: \pause
+    \begin{enumerate}
+        \item Since the number of units modulo \(n\) is equal to \(\phi(n)\) and thus the order of \(G\) is equal to \(\phi(n)\), we have that \(d\mid \phi(n)\) \pause
+        \item \(a^{\phi(n)}\equiv1 \mod(p)\) (Euler's Theorem) \pause
+        \item In particular, if \(n\) is a prime, then \(\phi(n)=p-1\) and thus \(a^{n-1}\equiv 1 \mod p\) (Fermat's Little Theorem). \pause
+    \end{enumerate}
+    Quite the connections to cryptology!
+\end{frame}
+
+% Sources
+\section{Sources}
+\begin{frame}{Sources}
+    \begin{itemize}
+        \item \url{https://webapps.math.uci.edu/~ndonalds/math120a/notes.pdf}
+        \item \url{https://mathmonks.com/group-theory/lagrange-theorem-in-group-theory}
+        \item \textit{An Introduction to Mathematical Cryptography}, Hoffstein Pipher and Silverman; Section 2.5 ("An overview of the theory of groups")
+    \end{itemize}
+\end{frame}
+
+
+\end{document}

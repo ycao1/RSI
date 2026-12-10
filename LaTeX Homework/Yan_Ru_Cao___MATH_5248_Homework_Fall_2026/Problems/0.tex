@@ -1,0 +1,86 @@
+%% Examples
+
+\begin{FrogProblem}
+    Ma\l gosia would like to colour all positive integers in $2026$ colours. Can she do it in such a way, that for every positive integer $n$ the set $$\{n,2n,3n,\dots,2025n,2026n\}$$ contains numbers of all colours?
+\end{FrogProblem}
+
+Assume that the colors are labeled with the integers $\{1,2,\dots,2026\}$. Noting that $2026+1=2027$ is prime, Ma\l gosia should color the integer $k$ with the color labeled $$\frac{k}{2027^{v_{2027}(k)}}\pmod{2027},$$ where $v_{2027}(k)$ is the $2027$-adic valuation, i.e., the unique integer exponent $e$ such that $$\frac{k}{2027^e}$$ is an integer but not a multiple of $2027$. It is clear that each integer receives a proper coloring---after taking the remainder modulo $2027$, the label of our color will lie between $1$ and $2026$, inclusive.
+
+Let us now prove that that this coloring has the specified property. It suffices to show that no two numbers in the set have the same colors. If that is the case, then there are $2026$ distinct colors in the set, in which case the set necessarily contains numbers of all $2026$ colors. Suppose that there exists some positive integer $n$ and indices $i$ and $j$ between $1$ and $2026$, inclusive, such that the colors of $in$ and $jn$ match.
+
+Then, $v_{2027}(in)=v_{2027}(jn)=v_{2027}(n)$ because $i$ and $j$ contribute no copies of $2027$. We therefore have $$\frac{in}{2027^{v_{2027}(in)}}=\frac{in}{2027^{v_{2027}(n)}}\equiv\frac{jn}{2027^{v_{2027}(n)}}=\frac{jn}{2027^{v_{2027}(jn)}}$$ modulo $2027$. Since $v_{2027}(n)$ is defined so that $$\frac{n}{2027^{v_{2027}(n)}}$$ is invertible modulo $2027$, then we actually have that $i\equiv j\pmod{2027}$.
+
+We conclude that $i=j$ because they each lie strictly between $0$ and $2027$.
+
+Therefore Ma\l gosia's coloring is valid and satisfies the requirement.
+
+I was interested in answering a few follow-up questions. Is every coloring isomorphic to the one above? That is, if two colorings agree on the first $2026$ colors (i.e., we set the label of the color of $k$ to $k$ when $k\leq2026$), then must the remaining colors also agree? The answer is no---we can permute the colors of the multiples of $2027$, for instance, so that $2027$ is colored with the color labeled $2$ and $4054$ is colored with the color labeled $1$, instead of the other way around as it currently is. In fact, we can do this with any prime greater than $2026$. But I conjecture that once we allow these changes, we obtain every coloring. Specifically, write any positive integer $k$ as $m\cdot p_1^{e_1}p_2^{e_2}\cdots$, where $p_1,p_2,\dots$ is the sequence of primes greater than $2026$ while $m$ has no prime factor larger than $2026$. Then, if we allow each sequence $(e_1,e_2,\dots)$ (with, of course, finite support) its own permutation on the colors, while we still take $m$ modulo $2027$, then we generate all colorings.
+
+I was also interested in the case where $2026$ is replaced by a different number, not necessarily one less than a prime. Let this new number be $N$, so that Ma\l gosia has $N$ colors and for every positive integer $n$ the set $\{n,2n,3n,\dots,(N-1)n,Nn\}$ contains numbers of all colors.
+
+Even if $N+1$ is not prime, it maybe that $2N+1$ is prime. Then, we can set the first $2N$ numbers to be $1,2,\dots,N,N,\dots,2,1$. For instance, when $N=5$, then clearly $N+1=6$ is not prime, but $2N+1=11$ is. Our coloring rule is therefore to color the integer $k$ with the color labeled $$\frac{k}{11^{v_{11}(k)}}\pmod{11},$$ except that if this label exceeds $5$, we subtract it from $11$.
+
+Our requirement that $\{n,2n,3n,4n,5n\}$ contains numbers of all different colors is satisfied.
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{c|ccccc}
+        \toprule
+        $n$ & $C_n$ & $C_{2n}$ & $C_{3n}$ & $C_{4n}$ & $C_{5n}$ \\
+        \midrule
+        $1$ & $1$ & $2$ & $3$ & $4$ & $5$ \\
+        $2$ & $2$ & $4$ & $5$ & $3$ & $1$ \\
+        $3$ & $3$ & $5$ & $2$ & $1$ & $4$ \\
+        $4$ & $4$ & $3$ & $1$ & $5$ & $2$ \\
+        $5$ & $5$ & $1$ & $4$ & $2$ & $3$ \\
+        $6$ & $5$ & $1$ & $4$ & $2$ & $3$ \\
+        $7$ & $4$ & $3$ & $1$ & $5$ & $2$ \\
+        $8$ & $3$ & $5$ & $2$ & $1$ & $4$ \\
+        $9$ & $2$ & $4$ & $5$ & $3$ & $1$ \\
+        $10$ & $1$ & $2$ & $3$ & $4$ & $5$ \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+Afterward, this pattern is periodic. We can be sure that this occurs in the general case because after $C_{5n}$, we start repeating and going backward. Thus, every color from $1$ to $5$ is hint twice in $C_n,C_{2n},\dots,C_{10n}$, once in the first half and once in the second half.
+
+I got lazy and did not continue further with, say, the case when $3N+1$ is prime. That being said, by Dirichlet's theorem on arithmetic progressions, there are infinitely many $a$ such that $aN+1$ is prime, which is promising.
+
+I also wrote some code to test out some small cases. It takes $k$ (the number of colors) and $N$ (the number to go up to) and makes some assumptions---the first $k$ numbers are colored sequentially, and this restarts for all products of primes that are all greater than $k$. I didn't implement guesswork, so it's pretty limited in most cases. However, it did show me patterns regarding primes.
+
+
+%% Styles!!!
+\newpage
+\section{Styles that one can use!}
+
+\begin{theorem}
+    This is a theorem
+\end{theorem}
+\begin{proposition}
+    Hi
+\end{proposition}
+\begin{proof}
+    proof
+\end{proof}
+
+\begin{solution}
+    Solution
+\end{solution}
+\begin{answer}
+    answer
+\end{answer}
+\begin{blockquote}{Author}
+    blockquote
+\end{blockquote}
+
+\begin{warning}
+    warning
+\end{warning}
+
+\begin{Part}
+    part
+\end{Part}
+
+\begin{problem}{Problem 3.1}
+    Problem
+\end{problem}

@@ -1,0 +1,47 @@
+Writtten 11/25/2026
+
+My steps toward making the tree in MEGA software.
+
+Motivation: copy
+Phylogenetic Analysis and Ancestral Sequences Reconstruction. The sequence for P. digitatum strain Pd1 EFE (Uniprot A0A7T7BQH3) was queried by BLAST using the nonredundant protein sequence databank. The 1000 homologues obtained were filtered to remove highly similar sequences (>90% identical) and duplicates by CD-HIT. The remaining 344 sequences were aligned using the MUSCLE algorithm. A Whelan and Goldman substitution model with gamma distributed invariant sites was used to generate the phylogenetic tree using MEGA X software. Ancestral sequences for all proteins were constructed from the extant proteins of the phylogenetic tree using the maximum likelihood method utilized by MEGA X.
+
+Instead of jumping right in, I tried to emulate this process on my home computer using a much smaller protein:
+PDB: 1BHP BETA-PUROTHIONIN, a small plant toxin (thionin) found in the wheat plant (https://doi.org/10.2210/pdb1BHP/pdb)
+
+1) I retrieved on 11/23/26 (I think) the BLAST of this protein using the provided FASTA sequence from the Protein Data Bank and the NIH BLAST website
+Database: non-redundant protein sequences (nr)
+Algorithm: blastp (protein-protein BLAST)
+Default settings (100 target sequences)
+I then downloaded the BLAST result in FASTA format (this is THNB_BLAST_100.fasta)
+
+The following steps were done either 11/24/2026 or 11/25/2026
+2) To filter, I used the CD-HIT algorithm (downloaded through sudo apt install cd-hit, version 4.8.1) with cutoff of 0.98 similarity
+This is file clustered98.clstr
+I think I ran something like "cd-hit -i THNB_BLAST_100.fasta -o clustered98 -c 0.98"
+
+3) I then used the clustered result to remove the >98% similarity sequences using a Claude-generated Python script (this is filter_clstr.py) to remove redundancy and wrote this to file "filtered98.fasta" which is a file of the the filtered FASTA sequences
+I think I ran something like "python3 filter_clstr.py -i clustered98.clstr -o filtered98.fasta"
+It did give me an error that one sequence (P21742.2) could not be retrived from the database somehow (it pulls FASTA data from the online databases) and so I just manually added it from my THNB_BLAST_100.fasta file
+
+4) To align the FASTA sequence it, I used the Windows version of the most recent version of the MUSCLE algorithm (muscle 5.3.win64):
+"muscle_cmd -align filtered98.fasta -output aligned98.fasta"
+
+I then verified it with:
+"muscle_cmd -align filtered98.fasta -stratified -output stratified_aligned98.fasta"
+"muscle_cmd -disperse stratified_aligned98.fasta"
+
+(I renamed my MUSCLE executable to muscle_cmd)
+
+5) Then, I used the MEGA12 software and uploaded the "aligned98.fasta" file into the software. I then used the Phylogyny tool using the WAG model (as detailed in the paper) and let it run to get my output (aligned98.mtsx)
+
+
+6) TODO: use the supercomputer to reproduce results; use Alphafold to predict the structure of 5 ancestors and compare them with the original file
+
+Version of software used:
+CD-HIT: Version 4.8.1
+MUSCLE: Version v5.3.win74
+MEGA: Version 12.1.4
+
+The FireProtASR results can be found at: https://loschmidt.chemi.muni.cz/fireprotasr/result/f1nhwu. I used the sequence from PDB and also did NOT select any residues to focus on
+
+The runtime for all these algorithms (minus the BLAST search) lasted <3 seconds

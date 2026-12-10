@@ -1,0 +1,121 @@
+\newcommand{\pp}{\(p\) }
+\newcommand{\xx}{\(x\)}
+\renewcommand{\pmod}[1]{\text{  (mod  #1)}}
+\begin{problem}{5.1}
+    \textbf{a) } Let \pp be a prime satisfying \(p\equiv 3 \pmod 4\) and let \(y\not\equiv0 \pmod p\) be a square modulo \pp. If \xx is a principal square root of \(y\) modulo \pp, show that there \textbf{does not} exist an integers \(z\) satisfying \(z^2\equiv-x\pmod p\).\\
+    \textbf{b)} Show that there is no analogous statement to the above if \(p\equiv 1 \pmod 4\) by finding a prime \(p\equiv 1 \pmod 4\) and integers \xx and \(y\) satisfying \(x^2\equiv y\not \equiv 0 \mod p\) where \textbf{both} \xx and \(-x\) have square roots modulo \pp.
+\end{problem}
+\textbf{a)} See proof below:
+\begin{proof}
+    Given a prime \pp satisfying \(p\equiv 3 \pmod 4\) and letting \(y\not\equiv0 \pmod p\) be a square modulo \pp with principal square root \xx, for the the sake of contradiction, assume that \(-x\) \textit{is} a square modulo \pp. Then, we know \(-x\) has a principal square root \(z\) that can be found as:
+    \[z\equiv(-x)^\frac{p+1}{4}\pmod p\]
+    Squaring both sides yields the relation:
+    \begin{align*}
+        z^2&\equiv\left((-x)^2\right)^\frac{p+1}4&\pmod p\\
+        &\equiv (x^2)^\frac{p+1}4&\pmod p\\
+        &\equiv y^\frac{p+1}{4}&\pmod p\\
+        &\equiv x &\pmod p,
+    \end{align*}
+    where the third and final equivalences arise from the definition of \xx being the principal square root of \(y\). However, because \(z\) is supposed to be the principal square of \(x\), we also have \[z^2\equiv x \pmod p.\]
+    Thus, we arrive at the statement \(z\equiv -z \pmod p\), which is not true for all \(z\) if \(p\) is odd, which it is indeed (this is equivalent to stating that \(2|p\), but we have assumed that \(p\equiv 3 \pmod 4\)). Therefore, we have arrived at a contradiction, and \(-x\) is not a square modulo \pp.
+    \end{proof}
+\textbf{b)} Consider the prime \(p=17\) and the two integers \(x=8\) and \(y=13\). Notice that \(17\equiv 1 \mod 4\), and that \(8^2\equiv64\equiv 13 \pmod{17}\). However, notice that both \(x\equiv8\) and \(-x=9\) (in modular arithmetic modulo 17) are both squares modulo 17 as \(5^2\equiv25\equiv 8 \pmod {17}\) and \(3^2\equiv 9 \pmod{17}\).
+\newpage
+\begin{problem}{5.2}
+    You are setting up an RSA cipher with modulus 5021131. You may use the fact that 5021131 = 1907(2633). You may want to use a computer to do most of the exponentiation computations on this problem.\\ \\
+    \textbf{a)} Is 5 a valid encryption key? If so, find the corresponding decryption key. If not, explain why not. \\
+    \textbf{b)}  Is 7 a valid encryption key? If so, find the corresponding decryption key. If not, explain why not.\\
+    \textbf{c) } The encryption key \(e = 3\) is valid for the modulus 5021131 and corresponds to the decryption key \(d = 3344395\). If you are setting up a public key with this information, what is all of the information that you would post publicly so that a friend could send you an encrypted message? What is all of the information relevant to this cipher that you would keep secret
+\end{problem}
+\textbf{a) } Yes, 5 is a valid encryption key because it is coprime to the Euler Totient function of 5021131, which is \(1906\cdot2632\). Thus, it should have the decryption key \(d=5^{-1}\%(1906\cdot2632)=2006637.\) \\ \\
+\textbf{b) } No, 7 is not a valid encryption key because it is NOT coprime to the Euler Totient function of 5021131 (notably, it divides 2632). \\ \\
+\textbf{c) } You would post the public key as the encryption key \(3\), the friend would then use this and compute the third power of their message reduced modulo 5021131, and you would hide the decryption key 3344395 so that only you could decrypt the message.
+\begin{problem}{5.3}
+    For this problem, you are using an RSA cipher with modulus 1749551. Again, you may want to use a computer to do most of the computation for this problem. \\ \\
+    \textbf{a) }If your plaintext is represented by \(x=884204\), use the encryption key \(e=7\) to encrypt \xx.\\ \\
+    \textbf{b) } You have received the ciphertext message \(y=384\). Use the decryption key \(d=95269\) to decrypt the message.
+\end{problem}
+\textbf{a)} We compute:
+\begin{align*}
+    x_{encrypted}=x^{e}\%1749551 = 884204^{7}\%1749551 = 1213130.
+\end{align*}\\
+\textbf{b)} We compute:
+\begin{align*}
+    y_{decrypted}=y^{d}\%1749551 = 384^{95269}\%1749551 = 50238.
+\end{align*}
+\newpage
+\begin{problem}{5.4}
+    You know that an enemy has been encrypting messages using RSA and that the recipient’s RSA modulus is \(N = 580799\). (Because the RSA modulus is public information, this setup is plausible except for the very small size of 580799 as an RSA modulus.) You would like to perform an attack on their RSA setup so that you can read their encrypted messages. Magically, you have access to a square root oracle! (This part of the setup is not plausible. If square root oracles existed, RSA would not be secure.) You compute \(1234^2 \equiv 361158 \pmod{ 580799}\) and ask your magical square root oracle for another square root of 361158 modulo 580799. Your square root oracle tells you that \(83340^2 \equiv 361158 \pmod {580799}\). Can you use the information given to you by the square root oracle to factor 580799? If so, do it. If not, explain why not. If you compute any GCDs when doing this problem, you must show your work using the Euclidean Algorithm.
+\end{problem}
+From the square root oracle, we know that: \[1234^2\equiv 83340^2\pmod{580799}.\]
+Thus, from difference of squares, we find that: \[(82106\cdot83473)\mid580799.\]
+We now proceed by finding the greatest common factor of 82106 and 580799 using the Euclidean Algorithm, as this may potentially yield a factor of 580799:
+\begin{align*}
+    580799&= 82106 \cdot 7 + 6057\\
+    82106 &= 6057 \cdot 13 + 3365\\
+    6057&=3365\cdot 1 + 2692\\
+    3365&=2692\cdot1+673\\
+    2682&=673\cdot 4+0.
+\end{align*}
+Therefore, we have that the 673 is a divisor of 580799, and simple division tells us that the factorization of 580799 is: \(N=580799=863\cdot673.\)
+\newpage
+\begin{problem}{5.5}
+    You are upset that your older sister is keeping secrets from you and you want to find out what she is saying. Luckily for you, her friends are not very knowledge able about RSA and make poor exponent choices when picking their keys. Your sister sends the same message, which is encoded as the integer \(M\), to her three best friends. Her friends all choose the encryption exponent 3 and pick three different moduli: \(N_1=17363\), \(N_2=17473\), and \(N_3=18419\). You intercept the ciphertexts \(C_1=2589\), \(C_2=2388\), and \(C_3\)=14968, where the ciphertext \(C_i\) corresponds to the modulus \(N_i\). Using H\text{\aa}stad’s Broadcast Attack, figure out the value of \(M\).
+\end{problem}
+Following H\text{\aa}stad’s Broadcast Attack, we note that if the decrypted text \(M\) is uniquely defined by these relations:
+\begin{align*}
+    M^3&\equiv 2589\pmod{17363}\\ 
+    M^3&\equiv 2388\pmod{17473}\\ 
+    M^3&\equiv 14968\pmod{18419}
+\end{align*}
+By the Chinese Remainder Theorem, we compute:
+\begin{align*}
+    (17473\cdot 18419)^{-1}\% 17363&=4540,\\
+    (17363\cdot 18419)^{-1}\% 17473&=5188,\\
+    (17363\cdot 17473)^{-1}\% 18419&=8134,\\
+\end{align*}
+Thus,
+\begin{align*}
+    M^3&=\Big((2589\cdot 17473\cdot 18419\cdot 4540) + (2388\cdot 17363\cdot 18419\cdot 5188)\\ &+ (14968\cdot 17363\cdot 17473\cdot8134)\Big) \% (17363\cdot17473\cdot18419)\\
+    &= 2352637000\\
+    \implies M&= 1330\\
+\end{align*}
+Therefore, the original message \(M\) was 1330. \newpage
+\begin{problem}{5.6}
+     A network poorly implemented RSA by choosing the same public modulus \(N = 209749\) for everyone. The network tells you that your public exponent is \(e = 151\) and your private exponent is \(164551\). Your adversary is using the same network and they have the public exponent \(e = 361\). You intercept a message sent to them with ciphertext \(c = 148610\). Without factoring N or finding \(\phi(N)\), decrypt the message sent to your adversary.
+\end{problem}
+We know that from the construction of the RSA public and private exponents, we have: \[151\cdot164551\equiv1 \pmod{\(\phi(N)\)}.\]
+Thus, we have that:
+\[\phi(N)\mid (151\cdot164551 - 1).\]
+Crucially, if we find such a \(d\) that \((361\cdot d - 1)\) divides \((151\cdot164551 - 1)\), then \(d\) must be the secret key as \((361\cdot d - 1) \mid \phi(N)\) and thus \(361\cdot d \equiv1 \pmod{\(\phi(N)\)}\). In other words, we need to find a \(d\) such that:
+\[361\cdot d \equiv 1 \pmod{\(151\cdot164551-1\)} \equiv 1 \pmod{24847200}.\]
+Computing the inverse of 361 modulo 24837200 using WolframAlpha yields that \[d=20166841,\] so decrypting the message yields:
+\[c_{decrypted}=c^{d}\%N=(148610)^{20166841}\%209749=55445.\] \newpage
+\begin{problem}{5.7}
+    Let \pp and \(q\) be distinct primes. Show that for all \(x\in \mathbb{Z}\), we have the congruence \(x^{(p-1)(q-1)+1}\equiv x \pmod{pq}\).
+\end{problem}
+\begin{proof}
+    Let \pp and \(q\) be distinct primes, and \(x\) be an integer. Notice that it suffices to show that \(x^{(p-1)(q-1)+1}\equiv x \pmod{p}\) and \(x^{(p-1)(q-1)+1}\equiv x \pmod{q}\), because \pp and \(q\) are coprime and thus the Chinese Remainder Theorem Holds.\\ \\
+    \textbf{Subproof 1:} We will show that \[x^{(p-1)(q-1)+1}\equiv x \pmod{p}.\]
+    Expanding left expression yields:
+    \begin{align*}
+        x^{(p-1)(q-1)+1}&\equiv x^{(p-1)(q)-(p-1)+1} &\pmod p\\
+        &\equiv \left(x^{(p-1)}\right)^q\cdot x^{2-p}&\pmod p\\
+    \end{align*}
+    By Fermat's Little Theorem, we know that: \[x^{p-1}\equiv 1 \pmod{p}.\]
+    Thus, this simplifies to:
+    \begin{align*}
+        x^{(p-1)(q-1)+1}&\equiv 1^q\cdot x^{2-p}&\pmod p\\
+        &\equiv x^{2-p}&\pmod p
+    \end{align*}
+    Notice that we can multiply the right side by \(x^{p-1}\) because this is equivalent to 1 modulo p:
+    \begin{align*}
+        x^{(p-1)(q-1)+1}&\equiv x^{2-p}&\pmod p\\
+        &\equiv x^{2-p}\cdot x^{p-1}&\pmod p\\
+        &\equiv x^1 &\pmod p
+    \end{align*}
+    Therefore, we have that \(x^{(p-1)(q-1)+1}\equiv x \pmod{p}.\) \\ \\
+    \textbf{Subproof 2:} The proof of \(x^{(p-1)(q-1)+1}\equiv x \pmod{q}\) follows similarly as the preceeding proof, with the only difference being the replacement of \(p\) with \(q\). \\ \\
+    Therefore, because \(x^{(p-1)(q-1)+1}\equiv x \pmod{p}\) and \(x^{(p-1)(q-1)+1}\equiv x \pmod{q}\), by the Chinese Remainder Theorem, we have that \[^{(p-1)(q-1)+1}\equiv x \pmod{pq}.\]
+    Note that this is the longer proof; the shorter proof is to observe that \(\phi(pq)=(p-1)(q-1)\) and then a trivial application of Euler's Theorem yields the same result.
+\end{proof}

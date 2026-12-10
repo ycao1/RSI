@@ -1,0 +1,106 @@
+% =====================================================================
+%  Frogs --- a template for problem sets and write-ups.
+%
+%  Each problem lives in its own file, Problems/1.tex, Problems/2.tex,
+%  and so on; \Load pulls them in.  Nothing below is required except
+%  \documentclass and the document environment -- every setting has a
+%  sensible default.
+% =====================================================================
+
+% Class options, all optional.  The first of each pair is the default:
+%     titled / untitled        full title page, or a one-line header
+%     frogged / unfrogged      frogs as section numbers, QED marks, ornaments
+%     colored / uncolored      full palette, or a greyscale printing palette
+%     unbolded / bolded        \mathbold means \mathbb, or \mathbf
+%     uncommented / commented  your own draft-material switch, see \todo below
+% Anything else is passed straight on to the `report' class.
+%\documentclass{Frogs}
+
+% ---------------------------------------------------------------------
+%  Setting up
+% ---------------------------------------------------------------------
+
+% \frogset{
+%     title    = ____,                    % huge, on the title page
+%     author   = ________,                       % title page and running head
+%     subtitle = _______,     % bottom left of the title page
+%     head     = _______,    % running head, top left
+%     font     = inria,
+% }
+
+% There are a few more keys you are unlikely to need:
+%     problems dir = Problems/     where \Load looks for files
+%     images dir   = ./Images/     where \graphicspath points
+%     logo image   = Logo.png      the logo above the title
+%     accent       = froggya       colour used by boxes that do not name one
+%     accent alt   = froggyb
+
+% Fonts.  Pick one by name:
+%     serif   inria (default)  gentium  librecaslon  almendra  venturis
+%     sans    gillius  biolinum  gosans  librefranklin  comicneue
+% \frogfont{gentium} anywhere in the preamble does it
+
+% Add your own with
+%     \DeclareFrogFont{serif}{6}{mynewfont}{\RequirePackage{mynewfont}}
+
+% \begin{document}
+
+% ---------------------------------------------------------------------
+%  Loading problems
+% ---------------------------------------------------------------------
+
+% \style{...} names the run of problems that follows: it appears in the
+% section headings ("Olympic #8.") and in the page footer.
+
+    %\Load{1}                    % reads Problems/1.tex as section 1
+    % \Load{3, 4}               % a list works too
+    % \Load[Warm-up]{5}         % ... and so does a heading of your own
+
+% \end{document}
+
+% =====================================================================
+%  What you can use inside Problems/*.tex
+% =====================================================================
+%
+%  Problem headings
+%      \begin{problem} ... \end{problem}        numbered from the section
+%      \begin{problem}(a) ... \end{problem}     a lettered part
+%      \begin{problem*} ... \end{problem*}      "(continued)"
+%      \Problem  \Problem(b)                    a heading with no box
+%      \segment{Exploratory}                    a banner starting a new run
+%
+%  Numbered environments.  Each takes an optional label and, in angle
+%  brackets, any extra tcolorbox keys:
+%      \begin{theorem}[thm:lagrange]<colback=white> ... \end{theorem}
+%      theorem  proposition  lemma  corollary  remark  example
+%      definition  conjecture  question  twocolumnproof
+%  \cref prints them as they are titled, e.g. "Theorem 8.1".
+%
+%  Unnumbered environments.  Each takes an optional title and an optional
+%  list of tcolorbox keys:
+%      \begin{solution}[Sketch.][colback=frogbgone] ... \end{solution}
+%      proof  disproof  solution  answer  case  claim  salvage
+%      note  block  warning  Part  extra{Title}  blockquote{Source}
+%
+%  Adding your own is one line:
+%      \NewFrogTheorem{axiom}{Axiom}{frog sidebar={white}{frogr}{frogr}{frogr},
+%                                    frog body title}
+%      \NewTColorBox{aside}{O{Aside.}O{}}{frog tab, colframe=frogg, title={#1}, #2}
+%  The shared looks are frog tab, frog pinned, frog pinned right,
+%  frog ribbon top, frog ribbon bottom and frog sidebar.
+%
+%  Odds and ends
+%      \labeq{eq:name}          tag and label an equation
+%      \Abstract{...}           a centred abstract
+%      \todo{...}               a red note; you are warned at the end of
+%                               the run if any are left
+%      \circled{1}  \highlightedtext{frogg}{white}{text}
+%      \taggedcomment{frogb}{TAG}{comment}
+%      \froggg[1.5]{froggya}    a frog, at a scale and colour
+%      \pic [scale=0.025] {frog=froggya};   the same, inside your own tikzpicture
+%
+%  Colours: frogr frogg frogb frogp frogpink frogyellow frogpurple frob
+%           froggya froggyb froggored froggogreen froggogold froggopink
+%           froggodarkpink frogbgone..four frogfgone..five
+%           frogaccent frogaccentalt
+%  All of them grey out under the `uncolored' class option.

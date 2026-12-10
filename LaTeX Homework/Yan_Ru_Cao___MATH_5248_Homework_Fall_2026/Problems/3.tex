@@ -1,0 +1,204 @@
+\begin{problem}{Problem 3.1}
+    \includegraphics[width=1\linewidth]{Problems/Images/Vigenere.png}
+\end{problem}
+\textbf{a)} Notice that for the Mutual Index of Coincidence between \(s^{(1)}\) and \(E_t(s^{(2)})\) is abnormally large when $t=4$ or $t=12$, indicating that \(k_1-k_2\) is likely either 4 or 12 (our criteria is any value that is greater than or equal to around 0.055 for the Mutual Index of Coincidence). Similarly, we see that \(k_1-k_3\) is likely  9 from the second column, \(k_1-k_4\) is likely 7 from the third column, \(k_2-k_3\) is likely 23 from the fourth column, and \(k_2-k_4\) is likely 21 from the fifth column. In order to determine whether \(k_1-k_2\) is either 4 or 12, we notice that combining the result of \(k_1-k_3\) and \(k_2-k_3\), we have:
+\begin{align*}
+    k_1-k_2&=(k_1-k_3)-(k_2-k_3)\\
+    &=9-23\\
+    &=-14\\
+    &\equiv12 \mod26.
+\end{align*}
+Thus, \(k_1-k_2\) is likely 14 in order to ensure consistency within our data, and therefore:
+\begin{align*}
+    k_1-k_2&=14\\
+    k_1-k_3&=9\\
+    k_1-k_4&=7.
+\end{align*}
+\newpage
+\textbf{b)} For MutIndCo\(\left(s^{(3)},E_t(s^{(4)}\right)\) to be large, we expect that \(k_3-k_4\) takes on its most likely value. Thus, synthesizing our expectation from the fourth and fifth columns:
+\begin{align*}
+    k_3-k_4&=(k_2-k_4)-(k_2-k_3)\\
+    &= 21 -23\\
+    &= -2\\
+    &\equiv24 \mod26.
+\end{align*}
+Therefore, we expect MutIndCo\(\left(s^{(3)},E_t(s^{(4)}\right)\) to be large when \(t=24.\)
+\begin{problem}{Problem 3.2}
+    Solve the following system of congruences or explain why no solution exists.
+    \[\begin{cases} 
+          x \equiv 5 \mod13 \\
+          x \equiv 2 \mod 7\\
+          x \equiv 4 \mod 11.
+       \end{cases}
+    \]
+\end{problem}
+By the Chinese Remainder Theorem, because \(13,\) \(7\), and \(11\) are pairwise coprime, there exists a solution for the system of congruences. We continue with the Chinese Remainder Theorem by computing the inverses of \(7\cdot11 \mod13)\), \(13\cdot11 \mod7)\), and \(13\cdot7 \mod1)\), which by inspection are:
+\begin{align*}
+    77^{-1}&\equiv 12^{-1}&&\mod13\\
+    &\equiv12&&\mod13,\\
+    143^{-1}&\equiv 3^{-1}&&\mod7\\
+    &\equiv 5 &&\mod 7,\\
+    91^{-1}&\equiv 3^{-1} &&\mod11\\
+    &\equiv 4 &&\mod 11.
+\end{align*}
+Thus by the CRT, we have:
+\begin{align*}
+    x&\equiv 5\cdot77\cdot12+2\cdot 143\cdot5+4\cdot91\cdot4 &&\mod(13\cdot7\cdot11)\\
+    &\equiv7506&&\mod1001\\
+    &\equiv 499&&\mod1001.
+\end{align*}
+Thus, \(x\) is congruent to 499 modulo 1001.
+\begin{problem}{Problem 3.3}
+    Solve each of the following system of congruences or explain why no solution exists.
+    \begin{align*}
+    &\text{a) }\begin{cases} 
+          x \equiv 3 \mod9 \\
+          x \equiv 2 \mod6\\
+          x \equiv 1 \mod5.
+       \end{cases} 
+    &&\text{b) }\begin{cases} 
+          x \equiv 5 \mod9 \\
+          x \equiv 2 \mod6\\
+          x \equiv 1 \mod5.
+       \end{cases}
+    \end{align*}
+\end{problem}
+Notice that in both system of congruences, we can not directly apply the Chinese Remainder Theorem as 9 and 6 are not coprime.
+\\ \\
+\textbf{a)} There is no solution for this system of congruences. Notice that for the first congruence, considering it modulo 3 we have that \(x\) is congruent to 0 modulo 3, but the second congruence implies that \(x\) is congruent to 2 modulo 3. Thus, the system harbors a contradiction within the congruences, and therefore no solution exists.
+\\ \noindent\rule{\textwidth}{0.4pt} \\ \\
+\textbf{b)} Notice that in this case, no such inconsistency exists between the first two congruences as they both imply that \(x\) is congruent to 2 modulo 3. In order to resolve the two congruences, however, we consider them both under modulo 18.\\ 
+The first congruence implies that \(x\) is congruent to either 5 or 14 modulo 18, while the second congruence implies that \(x\) is congruent to either 2, 8, or 14 modulo 18. Between these two congruences, it is evident that the only overlap occurs when \(x\) is congruent to 14 modulo 18; the first two congruences imply that \(x\equiv14 \mod18\), and our system becomes:
+\[\begin{cases}
+    x \equiv 14 \mod18 \\
+    x \equiv 1 \text{    }\space\mod5,
+\end{cases}\]
+and since 18 and 5 are relatively prime, the Chinese Remainder Theorem \textit{can} be applied on this system!\\
+By inspection, since \[18\cdot3 = 54 = (7\cdot11)-1,\] the inverse of 5 modulo 18 is 11. Similarly by inspection, since 18 is congruent 3 modulo 5, and \[6=3\cdot2=5+1,\] the inverse of 18 modulo 5 is 2. Thus, by the Chinese Remainder Theorem, we have:
+\begin{align*}
+    x&\equiv14\cdot5\cdot11+1\cdot18\cdot2 &&\mod(18\cdot5)\\
+    &\equiv 806 &&\mod90\\
+    &\equiv 86 &&\mod90.
+\end{align*}
+Verifying, we do see that if \(x\) is congruent to 86 modulo 90, then it is indeed congruent to 5 modulo 9, 2 modulo 6, and 1 modulo 5. Therefore, the solution for the congruence is that \(x\equiv86\mod90\).
+\begin{problem}{Problem 3.4}
+    You intercept a message sent between two enemies that are using a \(2 \times 2\) Hill Cipher. You see that the plaintext word ``FALL" is encrypted to the ciphertext ``DPUZ". What are all possible keys to this cipher?
+\end{problem}
+First, we convert these to their equivalent numbers modulo 26:
+\begin{align*}
+    FALL &\to 5,0,11,11\\
+    DPUZ &\to 3,15,21,25.
+\end{align*}
+Let our \(2\times 2\) Hill Cipher encryption matrix bedenoted as \(\begin{bmatrix}a&c\\b&d\end{bmatrix}\). Then, the encryption process can be modeled by the equivalencerelation:
+\[\begin{bmatrix}
+    5&11\\0&11
+\end{bmatrix}\begin{bmatrix}
+    a&c\\b&d
+\end{bmatrix}\equiv\begin{bmatrix}
+    3&20\\15&25
+\end{bmatrix}\mod26\]
+To solve this relation, we need to consider the inverse of the matrix \(\begin{bmatrix}
+    5&11\\0&11
+\end{bmatrix}\) modulo 26. Notice that it's determinant is 55, which is congruent to 3 modulo 26. Because 3 is a unit modulo 26 (it is coprime to 26), we know the inverse of the matrix does exist:
+\begin{align*}
+    \begin{bmatrix}5&11\\0&11\end{bmatrix}^{-1}&\equiv \det\left(\begin{bmatrix}5&11\\0&11\end{bmatrix}\right)^{-1}\cdot\begin{bmatrix}11&-11\\0&\space\space5\end{bmatrix}&&\mod 26\\
+    &\equiv3^{-1}\cdot\begin{bmatrix}11&-11\\0&\space\space5\end{bmatrix}&&\mod 26\\
+    &\equiv 9\cdot\begin{bmatrix}11&-11\\0&\space\space5\end{bmatrix}\text{ as }3\cdot9=27=26+1&&\mod 26\\
+    &\equiv\begin{bmatrix}99&-99\\0&\space45\end{bmatrix}&&\mod 26\\
+    &\equiv\begin{bmatrix}21&5\\0&19\end{bmatrix}&&\mod 26.
+\end{align*}
+Thus, solving for the encryption matrix:
+\begin{align*}
+    \begin{bmatrix}a&c\\b&d\end{bmatrix}&\equiv\begin{bmatrix}5&11\\0&11\end{bmatrix}^{-1}\begin{bmatrix}3&20\\15&25\end{bmatrix}&&\mod26\\
+    &\equiv \begin{bmatrix}21&5\\0&19\end{bmatrix}\begin{bmatrix}3&20\\15&25\end{bmatrix}&&\mod26\\
+    &\equiv\begin{bmatrix}138&545\\286&475\end{bmatrix}&&\mod26\\
+    &\equiv\begin{bmatrix}8&25\\0&7\end{bmatrix}&&\mod26.
+\end{align*}
+Therefore, our key must have been \(\begin{bmatrix}8&25\\0&7\end{bmatrix}.\)
+\begin{problem}{Problem 3.5}
+    Prove that, if \(a\) and \(b\) are coprime integers and \(a,b|c\), then \(ab|c\).
+\end{problem}
+\begin{proof}
+    Assume that \(a\) and \(b\) are coprime integers such that \(a,b|c\).
+    By the Fundamental Theorem of Arithmetic, we can decompose \(a\) and \(b\) into their respective  factorizations:
+    \begin{align*}
+        a&=p_1^{n_1}p_2^{n_2}\dots p_j^{n_j},\\
+        b&=q_1^{m_1}q_2^{m_2}\dots q_k^{m_k}
+    \end{align*}
+    for prime numbers \(p_1\dots p_j\) and \(q_1\dots q_k\) as well as nonzero integers \(n_1\dots n_j\) and \(m_1\dots m_k\). From the condition of \(a\) and \(b\) being coprime, we see that the sets of primes \(p_1\dots p_j\) and \(q_1\dots q_k\) must be disjoint, that is, there can not be any common prime factors, or else they would share a common factor greater than 1 and break the condition of being coprime.\\
+    Thus, we have that \(a=p_1^{n_1}p_2^{n_2}\dots p_j^{n_j}\) must divide \(c\), or in other words, \(c=Np_1^{n_1}p_2^{n_2}\dots p_j^{n_j}\) for some integer N. Additionally, since we know that \(b\) also divides \(c\), and that \(b\) and \(a\) are coprime, we \textit{must} have \(b=q_1^{m_1}q_2^{m_2}\dots q_k^{m_k}\) divide N (this follows indirectly from the extended form of Euler's Lemma). Thus, \(N=Mq_1^{m_1}q_2^{m_2}\dots q_k^{m_k}\) for some integer M, and as such we can express \(c\) as: 
+    \begin{align*} c&=Mp_1^{n_1}p_2^{n_2}\dots p_j^{n_j}q_1^{m_1}q_2^{m_2}\dots q_k^{m_k}\\&= Mab
+    \end{align*}
+    Therefore, by definition, we have that \(ab|c\) as well.
+\end{proof}
+\begin{problem}{Problem 3.6}
+    Solve each of the following system of equations, or explain why no solution exists.
+    \begin{align*}
+    &\begin{cases} 
+          5x+2y &\equiv 3 \mod15 \\
+          10x+7y &\equiv 2 \mod15\\
+       \end{cases}
+    &\begin{cases} 
+          6x+2y &\equiv 5 \mod15 \\
+          3x+7y &\equiv 1 \mod15\\
+       \end{cases}
+    \end{align*}
+\end{problem}
+For the first system of equations, notice that if we combine the first two congruences, we get:
+\begin{align*}
+    \begin{cases} 
+          5x+2y &\equiv 3 \mod15 \\
+          10x+7y &\equiv 2 \mod15\\
+       \end{cases}\\
+       \implies -2(5x+2y)+(10x+7y)&\equiv -2\cdot3+2\mod15\\
+       \implies-4y+7y&\equiv-4\mod 15\\
+       \implies3y&\equiv11\mod 15.
+\end{align*}
+From class, we know that if a number is congruent to 11 modulo 15, it must also be congruent to 11 modulo a factor of 15, notably, it must be congruent to 11 modulo 3 which reduces to 2 modulo 3. However, the expression \(3y\) is always congruent to 0 modulo 3. Thus, this system of equations harbors a contradiction, and therefore no solutions exist.
+\\ \noindent\rule{\textwidth}{0.4pt} \\ \\
+For the second system of equations, notice that if we combine the first two congruences, we get:
+\begin{align*}
+   \begin{cases} 
+          6x+2y &\equiv 5 \mod15 \\
+          3x+7y &\equiv 1 \mod15\\
+       \end{cases}\\
+       \implies (6x+2y)-2(3x+7y)&\equiv 5+ -2\cdot1\mod15\\
+       \implies 2y-14y&\equiv3\mod 15\\ 
+       \implies -12y&\equiv3\mod15\\
+       \implies 3y &\equiv 3 \mod15
+\end{align*}
+Because \(3y\), 3 and 15 are all divisible by 15, it does not have a single solution and instead has the following solutions:
+\begin{align*}
+    3y&\equiv3\mod15\\
+    \implies 3y - 3 &\equiv 15k \text{ for some integer k}\\
+    \implies y - 1&\equiv 5k\\
+    \implies y &\equiv1 \mod 5,
+\end{align*}
+or in other words, \[y\equiv 1 \text{ or } 6 \text{ or } 11 \mod15.\]
+If \(y\equiv1\mod 15,\) then the first congruence resolves to \(6x+2\equiv 5\mod 15,\) which simplifies to \(6x\equiv3\mod 15.\) Similar to as above, as 6, 3, and 15 are all divisible by 5, this is equivalent to \(2x\equiv1\mod 5\). By inspection, the inverse of 2 modulo 5 is 3, so this is equivalent to \(x\equiv 3 \mod5.\) Thus, we have our first pair of solutions: \[(x,y)\equiv(3\text{ or }8 \text{ or }13,1)\mod15.\]
+Following up with the second case when \(y\equiv6\mod 15,\) the first congruence resolves to \(6x+12\equiv5\mod15\) which simplifies to \(6x\equiv8\mod15\). However, notice that while \(6x\) is always divisible by 3, any number that is congruent to 8 modulo 15 is NEVER divisible by 3. Thus, this system poses a contradiction, and there are no solutions when \(y\equiv6\mod 15.\)\\
+For the last case when \(y\equiv11\mod 15,\) the first congruence resolves to \(6x\equiv13\mod15\). With the same logic as the first case, this is a contradiction as \(6x\) is never equivalent to 13 modulo 15. Thus, this case also poses a contradiction.\\
+Therefore, as only the first case yielded any solutions, we have that the solutions are:
+\begin{align*}
+    x&\equiv3,8,13\mod15\\
+    y&\equiv1\mod15.
+\end{align*}
+\begin{problem}{Problem 3.7}
+    Use the fact that \(2^{4936}\equiv 16 \mod9873\) to prove that  9873 is not a prime number.
+\end{problem}
+\begin{proof}
+For the sake of contradiction, assume that 9873 is a prime number. Then, by Fermat's Little Theorem, since \(9873\) does not divide 2, we have that: \[2^{9872}\equiv1\mod9873.\]
+Then, we have that \[({2^{4936}})^2\equiv1\mod9873.\]
+Consider the solutions to the congruence \[x^2\equiv1\mod9873.\]
+By inspection, one solution is when \(x\equiv1\mod 9873.\) From a previous homework problem, we know that all other solutions must be equivalent \(x\equiv\pm 1 \mod9873.\) Thus, we have that since \(2^{4936}\) is a solution to the congruence \(x^2\equiv1\mod9873\) by Fermat's Little Theorem, then \[2^{4936}\equiv\pm1 \mod 9873.\] However, this contradicts the fact that \[2^{4936}\equiv 16 \mod9873.\] Therefore, we must have that 9873 is not a prime number.
+\end{proof}
+\begin{problem}{Problem 3.8}
+    Prove that the equation \(r^{54}+19t=5\) has no solutions for integers \(r\) and \(t\).
+\end{problem}
+\begin{proof}
+    We are given the equation \(r^{54}+19t=5\) solved over the integers. Notice that if we take the equation over the ring of integers modulo 19, it becomes:
+    \[r^{54}\equiv5 \mod19.\]
+    Notice that if 19 divides \(r\), then this equation has no solutions as \(0\not\equiv 5 \mod 19\). By Fermat's Little Theorem, we know that since 19 is prime, \[r^{18}\equiv1\mod 19.\] As such, this left side of the congruence simplifies to simplifies to \[r^{54}\equiv r^{18\cdot3}\equiv\left(r^{18}\right)^3 \mod19,\] or in other words, \[r^{54}\equiv 1\mod 19.\]
+    However, this is not congruent to 5 modulo 19, so we also now know that there are no solutions as well if 19 does not divide \(r\). Therefore, there are no integers solution to the equation \(r^{54}+19t=5.\)
+\end{proof}
+

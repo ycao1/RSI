@@ -1,0 +1,111 @@
+\newcommand{\dasheds}{\(\underline{s}\)}
+
+\begin{problem}{Problem 2.1}
+     Two enemies of yours are passing messages using an affine cipher. You know that they always write formal notes starting with the greeting ``Hello" in the plaintext. You intercept a ciphertext that starts with ``fkhhc." What key did they use?
+\end{problem}
+
+Let our key be denoted \((a,b)\), where encrypting a letter \(k\) requires computing \[(ak+b)\%26.\]
+Notice that for encrypting the letter ``h" and ``e" (7 and 4, respectively) to ``f" and ``k" (5 and 10, respectively), we need to find such \(a\) and \(b\) such that:
+\begin{align*}
+    (a\cdot7 + b)&\% 26 = 5\\
+    (a\cdot4 + b)&\% 26 = 10,
+\end{align*}
+or in other words,
+\begin{align*}
+    26&\vert(a\cdot7 + b - 5)\\
+    26&\vert(a\cdot4 + b-10)
+\end{align*}
+Notice that these two expressions differ by exactly \((a\cdot7 + b - 5) - (a\cdot4 + b-10) = a\cdot3 + 5.\)
+Thus, we also have that \[26\vert(a \cdot3 + 5),\]
+ and by inspection, we notice that \(26 = 21 + 5 = 7 * 3 + 5.\) As such, we find that \[a=7,\] and returning back to the equality \[(a\cdot7 + b)\% 26 = 5,\] we see that \[(49 + b)\%26 = 5.\]
+Solving this by inspection, we find that \[b\equiv-44\equiv8\mod{26}.\]
+Therefore, our key is \[(a,b)=(7,8).\]
+(Indeed, we do have \(l\xrightarrow{(7,8)} h\) and \(o\xrightarrow{(7,8)} c\) for the remaining two letters, a further confirmation that our key is correct).
+
+\newpage
+\begin{problem}{Problem 2.2}
+     Suppose that \(a=bq+r,\) for some integers \(a, b, q\) and \(r\). Without using any properties of the gcd besides the definition as the largest common divisor of \(x\) and \(y\), prove that \(\gcd(a,b)=\gcd(b,r).\)
+\end{problem}
+\begin{proof}
+    Assume that \(a=bq+r,\) for some integers \(a, b, q\) and \(r\). We will prove that \(\gcd(a,b)=\gcd(b,r).\)
+    We will prove that these two greatest common divisors are equal by proving that the set of common divisors of \(a\) and \(b\) is the same as the set of common divisors of \(b\) and \(r\), and since the greatest common divisor is unique to a set of common divisors, proof of equivalency of sets is enough to prove equivalency of greatest common divisor.\\
+    Suppose that a number \(k_1\) is a common divisor of \(a\) and \(b\). Then, we have that there exists integers \(n_1\) and \(n_2\) such that
+    \begin{align*}
+        a&= k_1n_1\\
+        b&=k_1n_2.
+    \end{align*}
+    Then, from the assumption of the proof, we have that \[k_1n_1=k_1n_2q+r.\] Rearranging yields
+    \begin{align*}
+        r&=k_1n_1-k_1n_2q\\
+        &=k_1(n_1-n_2q).
+    \end{align*}
+    Thus, \(k_1|r\) as well, and therefore \(k_1\) is a common divisor of \(b\) and \(r\) as well.\\ \\ ---------------------------------------- \\ \\
+    Suppose that a number \(k_2\) is a common divisor of \(b\) and \(r\). Then, we have that there exists integers \(m_1\) and \(m_2\) such that
+    \begin{align*}
+        b&= k_2m_1\\
+        r&=k_2m_2.
+    \end{align*}
+    Then, from the assumption of the proof, we have that \[a=k_2m_1q+k_2m_2.\]
+    Rearranging yields
+    \begin{align*}
+        a&=k_2m_1q+k_2m_2\\
+        &=k_2(m_1q+m_2).
+    \end{align*}
+    Thus, \(k_2|a\) as well, and therefore \(k_2\) is a common divisor of \(a\) and \(b\) as well.\\ \\ ---------------------------------------- \\ \\
+    Since we have proved that the set common divisors of \(a\) and \(b\) is the same as the set of common divisors of \(b\) and \(r\), we find that \[\gcd(a,b)=\gcd(b,r).\]
+    
+\end{proof}
+
+\begin{problem}{Problem 2.3}
+     Let \(n\) be a positive integer. Without using the Euclidean algorithm, prove that \(n\) is a unit modulo \(4n-1.\)
+\end{problem}
+We are given a positive integer \(n\). Notice that for the number 4, we have:
+\begin{align*}
+    4 \cdot n &\equiv4n &&\mod(4n-1)\\
+    &\equiv(4n-1)+1 &&\mod(4n-1)\\
+    &\equiv1 &&\mod(4n-1).
+\end{align*}
+Therefore, $4$ is the inverse of \(n\) modulo \(4n-1\), and therefore \(n\) is a unit modulo \(4n-1\).
+
+\begin{problem}{Problem 2.4}
+     This exercise will help us work towards understanding square roots, which will come up later in the semester. \\ \\
+     \textbf{a)}  Let \(p\) be a prime number and let \(b\) be an integer such that \(x^2 \equiv b \mod p\) has a solution. Show that, if \(a_1\) and \(a_2\) are two such solutions, then \(a_1 \equiv a_2 \mod p\) or \(a_1 \equiv -a_2 \mod p\). \\ \\
+     \textbf{b)} Provide a counterexample to show that the above statement is not necessarily true if \(p\) is not prime. In other words, provide integers \(m, b, a_1\), and \(a_2\) such that \(a_1^2 \equiv b \mod m, a_2^2 \equiv b \mod m\), but \(a_1 \equiv \pm a_2 \mod m\). Make sure you
+explain why your counterexample is, in fact, a counterexample.
+\end{problem}
+Assume that \(p\) is a prime number and let \(b\) be an integer such that \(x^2 \equiv b \mod p\) has a solution. We will prove that \(a_1 \equiv a_2 \mod p\) or \(a_1 \equiv -a_2 \mod p\).\\
+If \(a_1\) and \(a_2\) as such solutions, then 
+\begin{align*}
+    a_1^2&\equiv b&\mod p\\
+    a_2^2&\equiv b&\mod p
+\end{align*}
+Subtracting these two equations and factoring yields
+\begin{align*}
+    a_1^2-a_2^2&\equiv(b-b)&\mod p\\
+    \implies (a_1+a_2)(a_1-a_2)&\equiv 0&\mod p
+\end{align*}
+Then, specifically \(p\) is prime, we have that either \((a_1+a_2)\) or \((a_1-a_2)\) is divisible by \(p\), or in other words,
+\[a_1 \equiv a_2 \mod p \text{ or } a_1 \equiv -a_2 \mod p.\]
+\\ \noindent\rule{\textwidth}{0.4pt} \\ \\
+For a counterexample to the statement above, consider integers \(m=8,b=1, a_1=1, a_2=3\). Notice that
+\begin{align*}
+    1^2&\equiv1&\mod8\\
+    3^2 &\equiv 9&\mod8\\
+    &\equiv1&\mod8\\
+    \implies 1^2&\equiv3^2&\mod8
+\end{align*}
+yet \[1\not\equiv3\text{ nor} -3 \mod8,\]
+thus showing that the statement does not hold if \(p\) is not prime
+\begin{problem}{Problem 2.5}
+    Consider an alphabet with four characters: \(\spadesuit\), \(\heartsuit\), \(\diamondsuit\), and \(\clubsuit\). Suppose that you have a text \dasheds \space written in this alphabet which consists of 60 \(\spadesuit\)s, 14 \(\heartsuit\)s, 20 \(\diamondsuit\)s, and 6 \(\clubsuit\)s. What is IndCo(\dasheds)?
+\end{problem}
+There are a total of \(60+14+20+6=100\) characters, so using the formula for the Index of Coincidence,
+\begin{align*}
+    \text{IndCo(\dasheds)}&=\frac{\text{#}\spadesuit}{100}\cdot\frac{\text{#}\spadesuit - 1}{99} 
+    + \frac{\text{#}\heartsuit}{100}\cdot\frac{\text{#}\heartsuit - 1}{99}
+    +\frac{\text{#}\diamondsuit}{100}\cdot\frac{\text{#}\diamondsuit - 1}{99}
+    +\frac{\text{#}\clubsuit}{100}\cdot\frac{\text{#}\clubsuit - 1}{99}\\
+    &=\frac{60\cdot59}{100\cdot99}+\frac{14\cdot13}{100\cdot99}+\frac{20\cdot19}{100\cdot99}+\frac{6\cdot5}{100\cdot99}\\
+    &=0.41737...
+\end{align*}
+
